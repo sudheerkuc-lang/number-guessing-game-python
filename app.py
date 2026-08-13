@@ -51,11 +51,11 @@ def home():
 
                 if guess < secret_number:
 
-                    message = "⬇️ Too Low! Try again."
+                    message = "⬇️ Your Guess is Low! Try again."
 
                 elif guess > secret_number:
 
-                    message = "⬆️ Too High! Try again."
+                    message = "⬆️ Your Guess is High! Try again."
 
                 else:
 
