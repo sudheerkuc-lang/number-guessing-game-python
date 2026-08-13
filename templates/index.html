@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Number Guessing Game</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="game-container">
+
+        <h1>🎯 Number Guessing Game</h1>
+
+        {% if not game_won %}
+
+            <p class="subtitle">
+                Click a number between 1 and 20
+            </p>
+
+        {% endif %}
+
+
+        <!-- Number Circles -->
+
+        <div class="number-grid">
+
+            {% for number in range(1, 21) %}
+
+                <form method="POST" class="number-form">
+
+                    <button
+                        type="submit"
+                        name="guess"
+                        value="{{ number }}"
+                        class="number-circle
+                        {% if number == secret_number and game_won %}
+                            correct-number
+                        {% elif number in guessed_numbers %}
+                            wrong-number
+                        {% endif %}"
+                        {% if number in guessed_numbers or game_won %}
+                            disabled
+                        {% endif %}>
+
+                        {{ number }}
+
+                    </button>
+
+                </form>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- Winning Panel -->
+
+        {% if game_won %}
+
+            <div class="win-panel">
+
+                <div class="win-icon">
+                    🎉
+                </div>
+
+                <h2>
+                    You Won!
+                </h2>
+
+                <p>
+                    The correct number was
+                    <strong>{{ secret_number }}</strong>
+                </p>
+
+                <p>
+                    You found it in
+                    <strong>{{ attempts }}</strong>
+                    attempts!
+                </p>
+
+            </div>
+
+        {% elif message %}
+
+            <!-- Normal Game Message -->
+
+            <div class="message">
+                {{ message }}
+            </div>
+
+        {% endif %}
+
+
+        <!-- Attempts -->
+
+        <div class="attempts">
+
+            Attempts: {{ attempts }}
+
+        </div>
+
+
+        <!-- New Game -->
+
+        <form method="POST">
+
+            <button
+                type="submit"
+                name="new_game"
+                value="1"
+                class="new-game-button">
+
+                🔄 New Game
+
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>
